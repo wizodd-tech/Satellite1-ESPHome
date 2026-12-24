@@ -72,6 +72,15 @@ FlashAction = flasher_ns.class_(
 FlashEmbeddedAction = flasher_ns.class_(
     "FlashEmbeddedAction", automation.Action
 )
+RequestEmbeddedFlashRebootAction = flasher_ns.class_(
+    "RequestEmbeddedFlashRebootAction", automation.Action
+)
+RequestFullEraseFlashRebootAction = flasher_ns.class_(
+    "RequestFullEraseFlashRebootAction", automation.Action
+)
+RequestFactoryResetRebootAction = flasher_ns.class_(
+    "RequestFactoryResetRebootAction", automation.Action
+)
 
 FlashingStartedTrigger = flasher_ns.class_(
     "FlashingStartedTrigger", automation.Trigger
@@ -281,7 +290,7 @@ def _prepare_flash_image_pgm(flash_config: dict) -> tuple[str, tuple[str], int]:
 
 
 pre_idx_list = ["none","alpha","beta","rc","dev"]
-def _version_to_bytes(vers:str) -> tuple[int]:
+def _version_to_bytes(vers: str) -> bytes:
     match = re.match( r"^v?(\d+)\.(\d+)\.(\d+)(-(alpha|beta|rc|dev)(\.(\d+))?)?$", vers ,re.IGNORECASE )
     major = int(match[1])
     minor = int(match[2])
@@ -291,7 +300,7 @@ def _version_to_bytes(vers:str) -> tuple[int]:
     if match[4]:
         pre_idx = pre_idx_list.index(match[5].lower())
         pre_cnter = int(match[7]) if match[6] else 0
-    return bytes((major, minor, patch, pre_idx, pre_cnter,)).decode('latin1')     
+    return bytes((major, minor, patch, pre_idx, pre_cnter))
 
 
 
@@ -306,7 +315,10 @@ async def register_memory_flasher(var, flasher_config):
     if image_conf := flasher_config.get(CONF_EMBED_FLASH_IMAGE):
         expected_md5_sum, hex_strings, num_of_bytes = _prepare_flash_image_pgm(image_conf)
         prog_arr = cg.progmem_array(image_conf[CONF_RAW_DATA_ID], hex_strings)
-        cg.add( var.set_embedded_image(prog_arr, num_of_bytes, expected_md5_sum, _version_to_bytes(image_conf[CONF_FLASH_IMAGE_VERSION])) )
+        version = _version_to_bytes(image_conf[CONF_FLASH_IMAGE_VERSION])
+        # A C++ string literal must preserve the five raw version bytes, including values above 127.
+        version_literal = cg.RawExpression('"' + "".join(f"\\{byte:03o}" for byte in version) + '"')
+        cg.add(var.set_embedded_image(prog_arr, num_of_bytes, expected_md5_sum, version_literal))
 
     for conf in flasher_config.get(CONF_ON_FLASHING_START, []):
         trigger = cg.new_Pvariable(conf[CONF_TRIGGER_ID], var )
@@ -378,6 +390,17 @@ async def flash_embedded_image_action_to_code(config, action_id, template_arg, a
     await cg.register_parented(var, config[CONF_FLASHER_ID])
     return var
 
+@automation.register_action(
+    "memory_flasher.request_embedded_flash_reboot",
+    RequestEmbeddedFlashRebootAction,
+    FlASH_EMBEDDED_ACTION_SCHEMA,
+    synchronous=True,
+)
+async def request_embedded_flash_reboot_action_to_code(config, action_id, template_arg, args):
+    var = cg.new_Pvariable(action_id, template_arg)
+    await cg.register_parented(var, config[CONF_FLASHER_ID])
+    return var
+
 
 ERASE_MEMORY_ACTION_SCHEMA = automation.maybe_simple_id(
     {
@@ -395,6 +418,29 @@ async def erase_memory_action_to_code(config, action_id, template_arg, args):
     await cg.register_parented(var, config[CONF_FLASHER_ID])
     return var
 
+@automation.register_action(
+    "memory_flasher.request_full_erase_flash_reboot",
+    RequestFullEraseFlashRebootAction,
+    ERASE_MEMORY_ACTION_SCHEMA,
+    synchronous=True,
+)
+async def request_full_erase_flash_reboot_action_to_code(config, action_id, template_arg, args):
+    var = cg.new_Pvariable(action_id, template_arg)
+    await cg.register_parented(var, config[CONF_FLASHER_ID])
+    return var
+
+
+@automation.register_action(
+    "memory_flasher.request_factory_reset_reboot",
+    RequestFactoryResetRebootAction,
+    ERASE_MEMORY_ACTION_SCHEMA,
+    synchronous=True,
+)
+async def request_factory_reset_reboot_action_to_code(config, action_id, template_arg, args):
+    var = cg.new_Pvariable(action_id, template_arg)
+    await cg.register_parented(var, config[CONF_FLASHER_ID])
+    return var
+
 
 
 CONDITION_SCHEMA = automation.maybe_simple_id(
@@ -408,5 +454,3 @@ async def wifi_connected_to_code(config, condition_id, template_arg, args):
     var = cg.new_Pvariable(condition_id, template_arg)
     await cg.register_parented(var, config[CONF_FLASHER_ID])
     return var
-
-

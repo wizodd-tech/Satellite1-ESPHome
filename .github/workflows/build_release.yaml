@@ -21,7 +21,7 @@ jobs:
       esphome_version: ${{ steps.esphome.outputs.esphome_version }}
     steps:
       - name: Check out code from GitHub
-        uses: actions/checkout@v4.1.6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ github.ref }}
@@ -65,8 +65,6 @@ jobs:
     with:
       files: |
         config/satellite1.yaml
-        config/satellite1.ld2410.yaml
-        config/satellite1.ld2450.yaml
       esphome-version: ${{ needs.prepare.outputs.esphome_version }}
       release-version: ${{ needs.prepare.outputs.next_tag }}
 
@@ -80,7 +78,7 @@ jobs:
       changelog: ${{ steps.changelog.outputs.changelog }}
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
               fetch-depth: 0
               ref: ${{ github.ref }}
@@ -109,7 +107,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: files
 
@@ -121,7 +119,7 @@ jobs:
           find files -name "*.elf" -exec cp {} build/ \;
 
       - name: Create release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             build/*.bin

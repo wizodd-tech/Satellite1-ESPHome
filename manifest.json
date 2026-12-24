@@ -1,14 +1,14 @@
 {
   "name": "ESPHome Firmware for Satellite1-Core-Board",
-  "version": "v0.2.1-wizodd.1",
+  "version": "v0.3.0-wizodd.1",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "path": "https://raw.githubusercontent.com/wizodd-tech/Satellite1-ESPHome/firmware/v0.2.1-wizodd.1/satellite1.ota.bin",
-        "md5": "fa6c971ec2d11251d63bbf77c624c0fe",
-        "summary": "FutureProofHomes v0.2.1 with fixes for a satellite that stops answering its wake word until restarted. See PATCHES.md.",
-        "release_url": "https://github.com/wizodd-tech/Satellite1-ESPHome/releases/tag/v0.2.1-wizodd.1"
+        "path": "https://raw.githubusercontent.com/wizodd-tech/Satellite1-ESPHome/firmware/v0.3.0-wizodd.1/satellite1.ota.bin",
+        "md5": "b9173c1a34cff60f12abf2d231407421",
+        "summary": "FutureProofHomes v0.3.0 (four-microphone audio) with fixes for a satellite that stops answering its wake word until restarted. If you use Music Assistant with Sendspin, update it to 2.10.7 or newer first. See PATCHES.md.",
+        "release_url": "https://github.com/wizodd-tech/Satellite1-ESPHome/releases/tag/v0.3.0-wizodd.1"
       }
     }
   ]

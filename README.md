@@ -1,4 +1,4 @@
-> **Unofficial patched fork.** Branch `wizodd-patched` is FutureProofHomes' open-source Satellite1 firmware v0.2.1
+> **Unofficial patched fork.** Branch `wizodd-patched` is FutureProofHomes' open-source Satellite1 firmware v0.3.0
 > plus fixes, by Wizodd Technologies LLC, for a Satellite1 that stops answering its wake word until it is restarted.
 > FutureProofHomes has not reviewed, approved or endorsed it, and Wizodd Technologies LLC is not affiliated with them.
 > It is provided as is, without warranty or support; you use it at your own risk.
@@ -172,6 +172,9 @@ Don't forget to give the project a star! Thanks again!
 ### ESPHome Device Builder
 The easiest way to build customized firmware for your Satellite1 is through the ESPHome Device Builder dashboard. For a detailed guide, see https://docs.futureproofhomes.net/satellite1-modifying-the-firmware/. 
 
+See [XMOS firmware updates](docs/xmos-firmware-updates.md) for the minimum
+supported embedded version, automatic flashing defaults and manual/compatibility opt-outs.
+
 >**Note:** Due to breaking changes between ESPHome firmware releases, you must ensure that your ESPHome Device Builder version is compatible with the Satellite1 codebase configured in your YAML file. By default, the codebase targets the latest beta release (`staging` branch).
 Before updating your ESPHome Device Builder, verify that the latest Satellite1 firmware beta release officially supports the ESPHome version. Failure to do so may result in build failures or unstable device behavior.
 
@@ -179,7 +182,7 @@ Before updating your ESPHome Device Builder, verify that the latest Satellite1 f
 |Code Base|FW Release|ESPHome|
 |-----|-----|-----|
 | `develop`|-|![Dynamic Regex Badge](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFutureProofHomes%2FSatellite1-ESPHome%2Fdevelop%2Frequirements.txt&search=%5Eesphome%3D%3D(%5B0-9A-Za-z.%5C-%5D%2B)&replace=%241&label=ESPHome&flags=m)| 
-|`staging` (**default**)|![GitHub Release](https://img.shields.io/github/v/release/FutureProofHomes/Satellite1-ESPHome?filter=*-beta*)|![Dynamic Regex Badge](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFutureProofHomes%2FSatellite1-ESPHome%2Fstaging%2Frequirements.txt&search=%5Eesphome%3D%3D(%5B0-9A-Za-z.%5C-%5D%2B)&replace=%241&label=ESPHome&flags=m)|
+|`staging` (**default**)|![GitHub Release](https://img.shields.io/github/v/release/FutureProofHomes/Satellite1-ESPHome?include_prereleases&filter=*-beta*)|![Dynamic Regex Badge](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFutureProofHomes%2FSatellite1-ESPHome%2Fstaging%2Frequirements.txt&search=%5Eesphome%3D%3D(%5B0-9A-Za-z.%5C-%5D%2B)&replace=%241&label=ESPHome&flags=m)|
 | `main`|![GitHub Release](https://img.shields.io/github/v/release/FutureProofHomes/Satellite1-ESPHome?filter=!*-beta*)|![Dynamic Regex Badge](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFutureProofHomes%2FSatellite1-ESPHome%2Fmain%2Frequirements.txt&search=%5Eesphome%3D%3D(%5B0-9A-Za-z.%5C-%5D%2B)&replace=%241&label=ESPHome&flags=m)| 
 
 

@@ -17,13 +17,13 @@ project names are trademarks of their respective owners.
 
 ## Files changed by Wizodd Technologies LLC
 
-All changes were made on 2026-10-13. `git log v0.2.1..wizodd-patched`
+The changes were made on 2026-10-13 and carried over to v0.3.0 on 2026-12-24. `git log v0.3.0..wizodd-patched`
 shows them exactly.
 
 | File | Change |
 |---|---|
-| `esphome/components/voice_assistant/__init__.py` | Added. Copied unmodified from ESPHome 2026.7.3. |
-| `esphome/components/voice_assistant/voice_assistant.cpp`, `voice_assistant.h` | Added from ESPHome 2026.7.3, then **modified** (see `PATCHES.md`). |
+| `esphome/components/voice_assistant/__init__.py` | Added. Copied unmodified from ESPHome 2026.10.2. |
+| `esphome/components/voice_assistant/voice_assistant.cpp`, `voice_assistant.h` | Added from ESPHome 2026.10.2, then **modified** (see `PATCHES.md`). |
 | `config/common/voice_assistant.yaml` | Modified: release audio ducking on client disconnect. |
 | `config/satellite1.yaml`, `config/common/components.external.yaml`, `config/satellite1.dashboard.yaml`, `config/satellite1.base.yaml` | Modified: build the patched component; read updates and packages from this repository. |
 | `README.md` | Modified: notice added at the top. |
@@ -32,8 +32,8 @@ shows them exactly.
 ## What the firmware binaries contain
 
 The `.bin` files in the releases and on the `firmware` branch are built from the `wizodd-patched` branch with
-ESPHome 2026.7.3. Besides the code in this repository they contain third-party software and data that the
-build fetches, the same as FutureProofHomes' own v0.2.1 build. The main parts:
+ESPHome 2026.10.2. Besides the code in this repository they contain third-party software and data that the
+build fetches, the same as FutureProofHomes' own v0.3.0 build. The main parts:
 
 | Part | Licence | Source |
 |---|---|---|
@@ -41,8 +41,8 @@ build fetches, the same as FutureProofHomes' own v0.2.1 build. The main parts:
 | ESP-IDF and the components it bundles (FreeRTOS, lwIP, Mbed TLS and others) | Apache-2.0 for ESP-IDF; the bundled components keep their own permissive licences | <https://github.com/espressif/esp-idf> |
 | TensorFlow Lite Micro | Apache-2.0 | <https://github.com/espressif/esp-tflite-micro> |
 | microWakeWord models "Hey Jarvis", "Okay Nabu" and "Stop", by Kevin Ahrendt | Apache-2.0, as published in <https://github.com/esphome/micro-wake-word-models> | fetched from FutureProofHomes' firmware assets |
-| XMOS firmware image v1.0.3 for the Satellite1 HAT, embedded unmodified | XMOS Public Licence, Version 1: [`licenses/XMOS-PUBLIC-LICENCE.txt`](licenses/XMOS-PUBLIC-LICENCE.txt) | source code: <https://github.com/FutureProofHomes/Satellite1-XMOS> |
-| Sound effects (wake, mute, timer, jack and reset sounds), embedded unmodified | "Home Assistant Voice Preview Edition Sounds" © 2024 by [Clayton Charles Tapp](https://www.cctaudio.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): [`licenses/SOUNDS-CC-BY-4.0.md`](licenses/SOUNDS-CC-BY-4.0.md) | origin: <https://github.com/esphome/home-assistant-voice-pe/tree/dev/sounds>; fetched from FutureProofHomes' firmware assets |
+| XMOS firmware image v1.2.0 for the Satellite1 HAT, embedded unmodified | XMOS Public Licence, Version 1: [`licenses/XMOS-PUBLIC-LICENCE.txt`](licenses/XMOS-PUBLIC-LICENCE.txt) | source code: <https://github.com/FutureProofHomes/Satellite1-XMOS> |
+| Sound effects (wake, mute, timer, jack, button and reset sounds), embedded unmodified | "Home Assistant Voice Preview Edition Sounds" © 2024 by [Clayton Charles Tapp](https://www.cctaudio.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): [`licenses/SOUNDS-CC-BY-4.0.md`](licenses/SOUNDS-CC-BY-4.0.md) | origin: <https://github.com/esphome/home-assistant-voice-pe/tree/dev/sounds>; fetched from FutureProofHomes' firmware assets |
 
 The source code of the XMOS firmware is available under the terms of the XMOS Public Licence at the address
 above.

@@ -1,6 +1,6 @@
 # Wizodd patches to the Satellite1 firmware
 
-> **Unofficial.** This is not FutureProofHomes firmware. It is their open-source Satellite1 firmware **v0.2.1**
+> **Unofficial.** This is not FutureProofHomes firmware. It is their open-source Satellite1 firmware **v0.3.0**
 > with a small set of fixes applied by Wizodd Technologies LLC. FutureProofHomes has not reviewed, approved or
 > endorsed it. Read [Before you install](#before-you-install) and
 > [Going back to the original firmware](#going-back-to-the-original-firmware) first.
@@ -11,9 +11,10 @@ Branch `wizodd-patched` fixes one problem: a Satellite1 that stops answering its
 restarted ([FutureProofHomes/Satellite1-ESPHome#540](https://github.com/FutureProofHomes/Satellite1-ESPHome/issues/540)).
 Nothing else about how the device behaves is meant to change.
 
-The faults are in ESPHome's `voice_assistant` component (checked against 2026.7.3 and `dev`), so that
+The faults are in ESPHome's `voice_assistant` component (checked against 2026.10.2 and `dev`), so that
 component is carried here in `esphome/components/voice_assistant/` and overrides the built-in one.
-The first commit on the branch adds it unmodified; the second is the fix, so `git show` on it is the whole patch.
+The merge of v0.3.0 into the branch carries it unmodified; the commit after it, *voice_assistant: recover from a
+stale subscriber and from stalled runs (ESPHome 2026.10.2)*, is the fix, so `git show` on it is the whole patch.
 
 ## Before you install
 
@@ -39,8 +40,11 @@ Things that can go wrong, or that you give up, by running this firmware:
 
 **Testing**
 
-- Tested on five Satellite1 units in one home since 2026-10-13, all the base model on firmware v0.2.1, with
-  Home Assistant 2026.10. That is the whole test history.
+- The same patch on firmware v0.2.1 has run on five Satellite1 units in one home since 2026-10-13, all the
+  base model, with Home Assistant 2026.10. This version, on v0.3.0, was installed over Wi-Fi on the same five
+  units on 2026-12-24. All five came back with their settings, and one has been tried by voice. It has no
+  longer history than that.
+- `satellite1.factory.bin` (USB) has not been tried.
 - The recovery code only runs when a connection fails, so it is the least exercised part.
 - There is no automated test suite.
 
@@ -56,10 +60,14 @@ Things that can go wrong, or that you give up, by running this firmware:
 
 **Hardware**
 
-- Only the base image is published. **Do not install it on a unit that runs the radar variants**
-  (`ld2410`, `ld2450`; the installed version ends in `+ld2410` or `+ld2450`): you would lose the radar
-  functions.
+- Not tested on a unit with a radar module. Since v0.2.2 FutureProofHomes ships one image that detects the
+  radar module itself, and this build includes that support unchanged.
 - Built for the Satellite1 Core Board (ESP32-S3) only.
+
+**Music Assistant**
+
+- If you use Music Assistant with Sendspin, update Music Assistant Server to 2.10.7 or newer (stable) or
+  2.11.0b4 or newer (beta) first. This comes from FutureProofHomes' v0.2.2; older servers cannot connect.
 
 **Flashing**
 
@@ -72,14 +80,14 @@ Things that can go wrong, or that you give up, by running this firmware:
 
 - The published `.bin` files were built by Wizodd Technologies on our own machine. They are not signed and
   the build is not reproducible bit for bit. If you would rather not trust them, build from source
-  (`esphome compile config/satellite1.yaml` with ESPHome 2026.7.3).
+  (`esphome compile config/satellite1.yaml` with ESPHome 2026.10.2).
 
 ## Installing
 
 Download `satellite1.ota.bin` from the [latest release](https://github.com/wizodd-tech/Satellite1-ESPHome/releases),
 then from a machine on the same network as the satellite:
 
-    pip install esphome==2026.7.3
+    pip install esphome==2026.10.2
     git clone -b wizodd-patched https://github.com/wizodd-tech/Satellite1-ESPHome.git
     cd Satellite1-ESPHome
     esphome upload config/satellite1.yaml --device <satellite ip> --file satellite1.ota.bin
@@ -93,8 +101,8 @@ updates again and Home Assistant offers their releases as before.
 
 **Over Wi-Fi** (keeps Wi-Fi settings and the Home Assistant pairing):
 
-    pip install esphome==2026.7.3
-    git clone -b v0.2.1 https://github.com/FutureProofHomes/Satellite1-ESPHome.git
+    pip install esphome==2026.10.2
+    git clone -b v0.3.0 https://github.com/FutureProofHomes/Satellite1-ESPHome.git
     cd Satellite1-ESPHome
     curl -LO https://raw.githubusercontent.com/FutureProofHomes/Documentation/refs/heads/main/assets/firmware/esphome/production/satellite1.ota.bin
     esphome upload config/satellite1.yaml --device <satellite ip> --file satellite1.ota.bin
@@ -149,9 +157,8 @@ changes and every later wake word does the same.
 
 ## Status
 
-- Builds with ESPHome 2026.7.3 (`esphome compile config/satellite1.yaml`).
-- Only the base image (`satellite1.yaml`) is built and published. The radar variants compile from the same
-  sources but are not published, and their update check still points at FutureProofHomes.
+- Builds with ESPHome 2026.10.2 (`esphome compile config/satellite1.yaml`).
+- One image (`satellite1.yaml`) is built, as FutureProofHomes does since v0.2.2.
 - The release notes say what has been tested on hardware.
 
 ## Keeping up with upstream
