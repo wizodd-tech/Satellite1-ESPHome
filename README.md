@@ -1,7 +1,7 @@
 # Firmware binaries
 
 Built from the [`wizodd-patched`](https://github.com/wizodd-tech/Satellite1-ESPHome/tree/wizodd-patched) branch
-with ESPHome 2026.7.3. `manifest.json` on that branch points here, which is how a unit already running this
+with ESPHome 2026.10.2 (v0.2.1-wizodd.1 with ESPHome 2026.7.3). `manifest.json` on that branch points here, which is how a unit already running this
 firmware finds its updates.
 
 **Unofficial.** This is FutureProofHomes' open-source Satellite1 firmware with fixes applied by Wizodd
@@ -19,7 +19,8 @@ Before installing, read these two sections of
 | `<version>/satellite1.ota.bin` | Over-the-air update of a base-model Satellite1 already running Satellite1 firmware |
 | `<version>/satellite1.factory.bin` | Full image for flashing over USB |
 
-Base model only. Do not install on a unit running the radar variants (`+ld2410`, `+ld2450`).
+v0.2.1-wizodd.1 is for the base model only: do not install it on a unit running the radar variants (`+ld2410`, `+ld2450`).
+v0.3.0-wizodd.1 includes FutureProofHomes' automatic radar detection, which we have not tested with a radar module.
 
 ## Licence
 
